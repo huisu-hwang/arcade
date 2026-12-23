@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소리 나는 장난감</title>
+<meta name="description" content="누르면 소리가 나는 장난감 열여섯 가지. 소리는 전부 브라우저에서 직접 만들어집니다.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#kb">본문으로 건너뛰기</a>
+
+<nav class="rail" aria-label="장난감">
+  <span class="rail__mark" aria-hidden="true">◖◗</span>
+  <ul class="rail__list">
+    <li class="rail__group" aria-hidden="true"><span class="u-label">누르기</span></li>
+    <li><a class="rail__link" data-jump href="#kb"><span class="rail__dot rail__dot--kb"></span>키보드</a></li>
+    <li><a class="rail__link" data-jump href="#wr"><span class="rail__dot rail__dot--wr"></span>뽁뽁이</a></li>
+    <li><a class="rail__link" data-jump href="#pi"><span class="rail__dot rail__dot--pi"></span>팝잇</a></li>
+    <li><a class="rail__link" data-jump href="#pp"><span class="rail__dot rail__dot--pp"></span>포피트 팔찌</a></li>
+    <li><a class="rail__link" data-jump href="#fd"><span class="rail__dot rail__dot--fd"></span>딸깍이</a></li>
+    <li class="rail__group" aria-hidden="true"><span class="u-label">주무르기</span></li>
+    <li><a class="rail__link" data-jump href="#sq"><span class="rail__dot rail__dot--sq"></span>말랑이</a></li>
+    <li><a class="rail__link" data-jump href="#bl"><span class="rail__dot rail__dot--bl"></span>공놀이</a></li>
+    <li><a class="rail__link" data-jump href="#sl"><span class="rail__dot rail__dot--sl"></span>슬라임</a></li>
+    <li><a class="rail__link" data-jump href="#ks"><span class="rail__dot rail__dot--ks"></span>키네틱 샌드</a></li>
+    <li class="rail__group" aria-hidden="true"><span class="u-label">붙이고 떼기</span></li>
+    <li><a class="rail__link" data-jump href="#vc"><span class="rail__dot rail__dot--vc"></span>찍찍이</a></li>
+    <li><a class="rail__link" data-jump href="#mb"><span class="rail__dot rail__dot--mb"></span>자석 구슬</a></li>
+    <li class="rail__group" aria-hidden="true"><span class="u-label">부수기</span></li>
+    <li><a class="rail__link" data-jump href="#wx"><span class="rail__dot rail__dot--wx"></span>왁스볼</a></li>
+    <li class="rail__group" aria-hidden="true"><span class="u-label">돌리고 튕기기</span></li>
+    <li><a class="rail__link" data-jump href="#sp"><span class="rail__dot rail__dot--sp"></span>피젯 스피너</a></li>
+    <li><a class="rail__link" data-jump href="#nc"><span class="rail__dot rail__dot--nc"></span>뉴턴의 요람</a></li>
+    <li><a class="rail__link" data-jump href="#ic"><span class="rail__dot rail__dot--ic"></span>인피니티 큐브</a></li>
+    <li><a class="rail__link" data-jump href="#cs"><span class="rail__dot rail__dot--cs"></span>코일 스프링</a></li>
+  </ul>
+  <div class="rail__audio">
+    <label class="rail__vol">
+      <span class="u-label">음량</span>
+      <input data-volume type="range" min="0" max="100" value="70" aria-label="음량">
+    </label>
+    <button class="chip" data-mute type="button" aria-pressed="false">음소거</button>
+  </div>
+</nav>
+
+<main class="page">
+
+  <header class="deck" data-deck>
+    <p class="u-label deck__eyebrow">소리 나는 장난감 · 열여섯 가지</p>
+    <h1 class="deck__title">눌러야<br>소리가 난다</h1>
+    <p class="deck__body">
+      오디오 파일은 한 개도 없습니다. 딸깍, 뽀잉, 톡 하는 소리는 모두
+      누르는 그 순간 브라우저가 만들어 냅니다. 그래서 두 번 눌러도 같은 소리가 아닙니다.
+    </p>
+    <button class="starter" data-starter type="button">
+      <span class="starter__ring" aria-hidden="true"></span>
+      소리 켜기
+    </button>
+    <p class="deck__note">브라우저는 한 번 눌러 주기 전까지 소리를 내지 않습니다.</p>
+  </header>
+
+  <!-- 키보드 -->
+  <section class="toy toy--kb" id="kb" data-toy="keyboard" aria-labelledby="kb-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">기계식 · 60%</p>
+      <h2 class="toy__title" id="kb-h">키보드</h2>
+      <p class="toy__body">쓰고 있는 진짜 키보드를 쳐도 같이 눌립니다. 스위치를 바꾸면 접점 소리와 바닥 치는 소리의 배합이 달라집니다.</p>
+      <div class="switches" role="group" aria-label="스위치 종류">
+        <button class="chip" type="button" data-switch="blue" aria-pressed="true">청축<span class="chip__sub">날카로운 딸깍</span></button>
+        <button class="chip" type="button" data-switch="brown" aria-pressed="false">갈축<span class="chip__sub">중간 범프</span></button>
+        <button class="chip" type="button" data-switch="red" aria-pressed="false">적축<span class="chip__sub">먹먹한 텁</span></button>
+      </div>
+    </div>
+    <div class="kb">
+      <div class="kb__board" data-kb-board></div>
+    </div>
+  </section>
+
+  <!-- 뽁뽁이 -->
+  <section class="toy toy--wr" id="wr" data-toy="wrap" aria-labelledby="wr-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">에어캡 · 96칸</p>
+      <h2 class="toy__title" id="wr-h">뽁뽁이</h2>
+      <p class="toy__body">하나씩 눌러도 되고, 누른 채로 쓸어도 지나가는 자리마다 터집니다. 터진 자국은 그대로 남습니다.</p>
+      <div class="toy__actions">
+        <p class="wrap__count"><span class="u-label">터뜨림</span> <b data-wrap-count>0 / 96</b></p>
+        <button class="chip" type="button" data-wrap-reset disabled>새 걸로 바꾸기</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="wrap__sheet" data-wrap-sheet></div>
+      <p class="wrap__clear">한 칸도 안 남았습니다</p>
+    </div>
+  </section>
+
+  <!-- 팝잇 -->
+  <section class="toy toy--pi" id="pi" data-toy="popit" aria-labelledby="pi-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">실리콘 · 40칸 · 끝 없음</p>
+      <h2 class="toy__title" id="pi-h">팝잇</h2>
+      <p class="toy__body">뽁뽁이와 달리 다 눌러도 끝나지 않습니다. 뒤집어서 반대쪽으로 다시 누르면 됩니다. 넣는 소리는 내려가고 빼는 소리는 올라갑니다.</p>
+      <div class="toy__actions">
+        <button class="chip" type="button" data-popit-flip>한 번에 뒤집기</button>
+      </div>
+    </div>
+    <div class="popit">
+      <div class="popit__pad" data-popit-pad></div>
+    </div>
+  </section>
+
+  <!-- 포피트 팔찌 -->
+  <section class="toy toy--pp" id="pp" data-toy="strip" aria-labelledby="pp-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">실리콘 · 한 줄 열두 칸</p>
+      <h2 class="toy__title" id="pp-h">포피트 팔찌</h2>
+      <p class="toy__body">팝잇과 달리 한 줄이라 끝에서 끝까지 쓸어 넘길 수 있습니다. 칸이 뒤로 갈수록 소리가 높아져서, 빠르게 쓸면 주룩 올라갑니다. 다 넘기면 반대쪽으로 다시 넘기면 됩니다.</p>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">뒤집힘</span> <b data-strip-count>0 / 12</b></p>
+      </div>
+    </div>
+    <div class="strip">
+      <svg class="strip__svg" data-strip viewBox="0 36 420 124"
+           role="img" aria-label="포피트 팔찌. 칸을 눌러 뒤집거나 쓸어 넘깁니다.">
+        <path class="strip__band" data-strip-band></path>
+        <g data-strip-cells></g>
+      </svg>
+      <p class="toy__hint" data-strip-hint>끝에서 끝까지 쓸어 보세요</p>
+    </div>
+  </section>
+
+  <!-- 딸깍이 -->
+  <section class="toy toy--fd" id="fd" data-toy="fidget" aria-labelledby="fd-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">손장난 · 네 개</p>
+      <h2 class="toy__title" id="fd-h">딸깍이</h2>
+      <p class="toy__body">특별히 하는 일은 없습니다. 손이 심심할 때 만지는 것들입니다.</p>
+    </div>
+    <div class="fidget">
+
+      <div class="pod">
+        <div class="pod__stage">
+          <button class="toggle" data-toggle type="button" aria-pressed="false" aria-label="토글 스위치">
+            <span class="toggle__lever" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="pod__name">토글 스위치</p>
+      </div>
+
+      <div class="pod">
+        <div class="pod__stage">
+          <button class="pen" data-pen type="button" aria-pressed="false" aria-label="볼펜 노크">
+            <span class="pen__body" aria-hidden="true">
+              <span class="pen__knock"></span>
+              <span class="pen__tip"></span>
+            </span>
+          </button>
+        </div>
+        <p class="pod__name">볼펜 노크</p>
+      </div>
+
+      <div class="pod">
+        <div class="pod__stage">
+          <button class="lighter" data-lighter type="button" aria-pressed="false" aria-label="라이터">
+            <span class="lighter__flame" aria-hidden="true"></span>
+            <span class="lighter__body" aria-hidden="true">
+              <span class="lighter__wheel"></span>
+            </span>
+          </button>
+        </div>
+        <p class="pod__name">라이터</p>
+      </div>
+
+      <div class="pod" data-dial>
+        <div class="pod__stage">
+          <button class="dial" data-dial-knob type="button" aria-label="다이얼 돌리기 (좌우 방향키로도 됩니다)">
+            <span class="dial__notch" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="pod__name">다이얼 <span class="pod__read" data-dial-readout>0 / 24</span></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 말랑이 -->
+  <section class="toy toy--sq" id="sq" data-toy="squishy" aria-labelledby="sq-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">스퀴시 · 스프링 물리</p>
+      <h2 class="toy__title" id="sq-h">말랑이</h2>
+      <p class="toy__body">누른 쪽으로 납작해집니다. 가장자리를 밀수록 더 세게 눌리고, 손을 떼면 종류마다 다르게 되돌아옵니다.</p>
+      <div class="modes">
+        <div class="modes__row">
+          <span class="u-label modes__key">종류</span>
+          <div class="switches" role="group" aria-label="말랑이 종류">
+            <button class="chip" type="button" data-squishy-kind="basic" aria-pressed="true">탱탱<span class="chip__sub">통통 튀며 돌아옴</span></button>
+            <button class="chip" type="button" data-squishy-kind="slow" aria-pressed="false">모찌<span class="chip__sub">아주 천천히 차오름</span></button>
+            <button class="chip" type="button" data-squishy-kind="water" aria-pressed="false">물방울<span class="chip__sub">오래 출렁거림</span></button>
+            <button class="chip" type="button" data-squishy-kind="squeak" aria-pressed="false">뽀득<span class="chip__sub">누를 때마다 뽀드득</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="squish" data-squish-wrap>
+      <button class="squish__blob" data-blob type="button" aria-label="말랑이 누르기">
+        <span class="squish__face" aria-hidden="true">
+          <span class="squish__eye"></span>
+          <span class="squish__eye"></span>
+          <span class="squish__mouth"></span>
+        </span>
+      </button>
+      <p class="squish__hint" data-squishy-hint>끌어서 눌러 보세요</p>
+    </div>
+  </section>
+
+  <!-- 공놀이 -->
+  <section class="toy toy--bl" id="bl" data-toy="balls" aria-labelledby="bl-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">공 · 세 가지</p>
+      <h2 class="toy__title" id="bl-h">공놀이</h2>
+      <p class="toy__body">쥐는 공, 쓰다듬는 공, 던지는 공. 셋 다 만지는 방식이 다릅니다.</p>
+    </div>
+
+    <div class="balls">
+      <div class="ballpod" data-toy="stress">
+        <div class="ballpod__stage">
+          <button class="stress" data-stress type="button" aria-label="스트레스볼 쥐기">
+            <span class="stress__skin" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="ballpod__name">스트레스볼</p>
+        <p class="ballpod__hint" data-stress-hint>누르고 있어 보세요</p>
+      </div>
+
+      <div class="ballpod" data-toy="koosh">
+        <div class="ballpod__stage">
+          <svg class="koosh" data-koosh viewBox="-100 -100 200 200" role="img" aria-label="쿠시볼. 가닥 위로 마우스를 지나가게 하면 흔들립니다.">
+            <g data-koosh-strands></g>
+            <circle class="koosh__core" r="24"></circle>
+          </svg>
+        </div>
+        <p class="ballpod__name">쿠시볼</p>
+        <p class="ballpod__hint" data-koosh-hint>쓸어 보세요</p>
+      </div>
+    </div>
+
+    <div class="bouncy" data-toy="bouncy">
+      <div class="bouncy__arena" data-arena>
+        <div class="bouncy__ball" data-bouncy></div>
+        <p class="bouncy__hint" data-bouncy-hint>끌었다 놓으면 던져집니다</p>
+      </div>
+      <div class="bouncy__bar">
+        <p class="ballpod__name">탱탱볼</p>
+        <button class="chip" type="button" data-bouncy-toss>다시 던지기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 슬라임 -->
+  <section class="toy toy--sl" id="sl" data-toy="slime" aria-labelledby="sl-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">점성 · 끌어올리기</p>
+      <h2 class="toy__title" id="sl-h">슬라임</h2>
+      <p class="toy__body">당기면 허리가 가늘어지고, 누르면 자국이 패며 둘레가 부풀어 오릅니다. 둘 다 천천히 만지면 조용하고, 확 움직이면 안에서 공기 방울이 터집니다. 종류를 바꾸면 속에 든 것과 되돌아오는 빠르기가 달라집니다.</p>
+      <div class="modes">
+        <div class="modes__row">
+          <span class="u-label modes__key">종류</span>
+          <div class="switches" role="group" aria-label="슬라임 종류">
+            <button class="chip" type="button" data-slime-kind="basic" aria-pressed="true">기본<span class="chip__sub">맑은 슬라임</span></button>
+            <button class="chip" type="button" data-slime-kind="crunch" aria-pressed="false">크런치<span class="chip__sub">알갱이가 바삭 사각</span></button>
+            <button class="chip" type="button" data-slime-kind="sherbet" aria-pressed="false">샤베트<span class="chip__sub">서걱서걱 부드럽게</span></button>
+            <button class="chip" type="button" data-slime-kind="slang" aria-pressed="false">슬랑이<span class="chip__sub">겉껍질 + 슬라임, 천천히 돌아옴</span></button>
+          </div>
+        </div>
+        <div class="modes__row">
+          <span class="u-label modes__key">조작</span>
+          <div class="switches" role="group" aria-label="슬라임 조작">
+            <button class="chip" type="button" data-slime-touch="pull" aria-pressed="true">당기기<span class="chip__sub">끌어올려 늘이기</span></button>
+            <button class="chip" type="button" data-slime-touch="press" aria-pressed="false">누르기<span class="chip__sub">눌러서 파고들기</span></button>
+          </div>
+        </div>
+        <div class="modes__row">
+          <span class="u-label modes__key">소리</span>
+          <div class="switches" role="group" aria-label="슬라임 소리">
+            <button class="chip" type="button" data-slime-sound="goo" aria-pressed="true">찐득<span class="chip__sub">면이 뜯어지는 소리</span></button>
+            <button class="chip" type="button" data-slime-sound="wind" aria-pressed="false">바람<span class="chip__sub">매끈하게 스치는 소리</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slime">
+      <svg class="slime__svg" data-slime viewBox="0 0 420 300" role="img" aria-label="슬라임. 끌어올릴 수 있습니다.">
+        <defs>
+          <!-- 크런치: 속에 든 폼 알갱이 -->
+          <pattern id="slimeBeads" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="6" r="3.6" fill="#ffffff" opacity=".9"></circle>
+            <circle cx="17" cy="13" r="3" fill="#ffffff" opacity=".75"></circle>
+            <circle cx="9" cy="19" r="2.3" fill="#eaf8ff" opacity=".85"></circle>
+            <circle cx="21" cy="3" r="1.8" fill="#ffffff" opacity=".7"></circle>
+          </pattern>
+          <!-- 샤베트: 얼음 결정 같은 잔 반짝임 -->
+          <pattern id="slimeFrost" width="15" height="15" patternUnits="userSpaceOnUse">
+            <rect x="2" y="3" width="2.2" height="2.2" fill="#ffffff" opacity=".75"></rect>
+            <rect x="10" y="8" width="1.6" height="1.6" fill="#ffffff" opacity=".6"></rect>
+            <rect x="5" y="12" width="1.3" height="1.3" fill="#ffffff" opacity=".85"></rect>
+            <rect x="12" y="1" width="1.1" height="1.1" fill="#ffffff" opacity=".6"></rect>
+          </pattern>
+        </defs>
+        <ellipse class="slime__base" cx="210" cy="236" rx="116" ry="40"></ellipse>
+        <path class="slime__body" data-slime-body></path>
+        <path class="slime__tex" data-slime-tex></path>
+        <ellipse class="slime__gloss" cx="176" cy="222" rx="30" ry="11"></ellipse>
+      </svg>
+      <p class="slime__hint" data-slime-hint>끌어올려 보세요</p>
+    </div>
+  </section>
+
+  <!-- 키네틱 샌드 -->
+  <section class="toy toy--ks" id="ks" data-toy="sand" aria-labelledby="ks-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">모래 · 물리 엔진</p>
+      <h2 class="toy__title" id="ks-h">키네틱 샌드</h2>
+      <p class="toy__body">그은 방향 그대로 칼처럼 썰립니다. 썰린 조각은 제 무게와 마찰대로 기대거나 미끄러지거나 넘어지고, 너무 기울거나 세게 부딪히거나 너무 가늘어지면 모래로 부서집니다. 콕 누르면 자국이 팹니다.</p>
+      <div class="toy__actions">
+        <button class="chip" type="button" data-sand-reset>새로 다지기</button>
+      </div>
+    </div>
+    <div class="sand">
+      <canvas class="sand__canvas" data-sand tabindex="0" aria-label="키네틱 샌드. 그은 방향대로 썰거나 눌러서 자국을 냅니다. 스페이스는 아무 방향으로 썰기, 엔터는 누르기입니다."></canvas>
+      <p class="toy__hint" data-sand-hint>비스듬히 그어 보세요</p>
+    </div>
+  </section>
+
+  <!-- 찍찍이 -->
+  <section class="toy toy--vc" id="vc" data-toy="velcro" aria-labelledby="vc-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">벨크로 · 갈고리와 고리</p>
+      <h2 class="toy__title" id="vc-h">찍찍이</h2>
+      <p class="toy__body">손잡이를 잡고 당기면 뜯깁니다. 천천히 떼면 찌직 찌직 끊기고, 확 떼면 찌이익 하고 한 번에 갑니다. 손을 놓으면 도로 붙습니다.</p>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">뗀 길이</span> <b data-velcro-stat>0%</b></p>
+      </div>
+    </div>
+    <div class="velcro">
+      <svg class="velcro__svg" data-velcro viewBox="0 0 420 220" tabindex="0"
+           role="img" aria-label="찍찍이. 오른쪽 손잡이를 끌어 뜯습니다. 스페이스를 누르고 있어도 뜯깁니다.">
+        <defs>
+          <pattern id="hooks" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.1" fill="#716b92"></circle>
+          </pattern>
+        </defs>
+        <rect class="velcro__base" x="30" y="128" width="360" height="34" rx="6"></rect>
+        <rect x="30" y="128" width="360" height="34" rx="6" fill="url(#hooks)"></rect>
+        <path class="velcro__strap" data-velcro-strap></path>
+        <path class="velcro__loops" data-velcro-loops></path>
+        <line class="velcro__stitch" x1="40" y1="133" x2="40" y2="157"></line>
+        <rect class="velcro__tab" data-velcro-tab x="-4" y="-13" width="34" height="26" rx="5"></rect>
+      </svg>
+      <p class="toy__hint" data-velcro-hint>오른쪽 손잡이를 잡고 당겨 보세요</p>
+    </div>
+  </section>
+
+  <!-- 자석 구슬 -->
+  <section class="toy toy--mb" id="mb" data-toy="magnets" aria-labelledby="mb-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">쇠구슬 · 여덟 개</p>
+      <h2 class="toy__title" id="mb-h">자석 구슬</h2>
+      <p class="toy__body">가까이 있는 구슬끼리 당겨 줄줄이 사슬이 됩니다. 가까울수록 세게 당기고, 멀리 떼어 놓으면 서로를 아예 못 느껴 그 자리에 머뭅니다. 하나를 끌어 떼어 내면 툭 하고 떨어지고, 가까이 가져가면 도로 달라붙습니다. 위에서 내려다본 책상이라 아래로 떨어지지는 않습니다.</p>
+      <div class="toy__actions">
+        <button class="chip" type="button" data-magnets-scatter>흩어 놓기</button>
+      </div>
+    </div>
+    <div class="magnet">
+      <svg class="magnet__svg" data-magnets viewBox="0 0 420 200" tabindex="0"
+           role="img" aria-label="자석 구슬. 끌어서 떼어 냅니다. 스페이스로 흩어 놓습니다.">
+        <defs>
+          <radialGradient id="chrome" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffffff"></stop>
+            <stop offset="42%" stop-color="#b9c4d2"></stop>
+            <stop offset="100%" stop-color="#46525f"></stop>
+          </radialGradient>
+        </defs>
+        <rect class="magnet__desk" x="4" y="4" width="412" height="192" rx="14"></rect>
+        <g data-magnet-balls></g>
+      </svg>
+      <p class="toy__hint" data-magnets-hint>구슬 하나를 끌어 보세요</p>
+    </div>
+  </section>
+
+  <!-- 왁스 뿌수기 볼 -->
+  <section class="toy toy--wx" id="wx" data-toy="wax" aria-labelledby="wx-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">왁스 · 되돌릴 수 없음</p>
+      <h2 class="toy__title" id="wx-h">왁스 뿌수기 볼</h2>
+      <p class="toy__body">때릴수록 금이 번지다가 쪼개지고, 떨어진 조각은 눌러서 더 잘게 부술 수 있습니다. 충분히 잘아지면 가루가 되어 사라집니다. 종류마다 단단함이 달라서 몇 번 만에 쪼개지는지와 깨지는 소리가 다릅니다.</p>
+      <div class="modes">
+        <div class="modes__row">
+          <span class="u-label modes__key">종류</span>
+          <div class="switches" role="group" aria-label="왁스볼 종류">
+            <button class="chip" type="button" data-wax-kind="basic" aria-pressed="true">기본<span class="chip__sub">다섯 번에 쩍</span></button>
+            <button class="chip" type="button" data-wax-kind="hard" aria-pressed="false">단단한<span class="chip__sub">아홉 번, 묵직하게</span></button>
+            <button class="chip" type="button" data-wax-kind="shell" aria-pressed="false">껍질<span class="chip__sub">속이 빈 얇은 껍데기</span></button>
+            <button class="chip" type="button" data-wax-kind="glitter" aria-pressed="false">반짝이<span class="chip__sub">부술 때 반짝이가 쏟아짐</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">상태</span> <b data-wax-status>말짱한 왁스볼</b></p>
+        <button class="chip" type="button" data-wax-reset disabled>새 왁스볼</button>
+      </div>
+    </div>
+    <div class="wax">
+      <svg class="wax__svg" data-wax viewBox="0 0 420 260" tabindex="0"
+           role="img" aria-label="왁스볼. 누르면 금이 가고, 다섯 번 때리면 쪼개집니다. 스페이스로도 때릴 수 있습니다.">
+        <defs>
+          <radialGradient id="waxSkin" cx="34%" cy="26%" r="74%">
+            <stop offset="0%" stop-color="#fbf2d8"/>
+            <stop offset="56%" stop-color="#ecd9a8"/>
+            <stop offset="100%" stop-color="#c9a968"/>
+          </radialGradient>
+        </defs>
+        <rect class="wax__tray" x="40" y="192" width="340" height="40" rx="16"></rect>
+        <g data-wax-ball>
+          <circle class="wax__ball" cx="210" cy="118" r="74"></circle>
+          <g class="wax__glints" data-wax-glints></g>
+          <g data-wax-cracks></g>
+        </g>
+        <g data-wax-shards></g>
+        <g data-wax-sparkles></g>
+      </svg>
+      <p class="toy__hint" data-wax-hint>눌러서 때려 보세요</p>
+    </div>
+  </section>
+
+  <!-- 피젯 스피너 -->
+  <section class="toy toy--sp" id="sp" data-toy="spinner" aria-labelledby="sp-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">베어링 · 날개 셋</p>
+      <h2 class="toy__title" id="sp-h">피젯 스피너</h2>
+      <p class="toy__body">잡고 휙 돌려 던지면 됩니다. 빨리 돌수록 윙 소리가 높아지고, 날개가 지나갈 때마다 바람이 한 번씩 끊겨 들립니다. 돌고 있을 때 잡으면 멈춥니다.</p>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">속도</span> <b data-spin-rpm>0 rpm</b></p>
+        <button class="chip" type="button" data-spin-kick>튕기기</button>
+      </div>
+    </div>
+    <div class="spin" data-spin-wrap>
+      <svg class="spin__svg" data-spin viewBox="-110 -110 220 220" tabindex="0"
+           role="img" aria-label="피젯 스피너. 끌어서 돌리거나 스페이스로 튕깁니다.">
+        <g transform="translate(0,7)">
+          <g data-spin-shadow>
+            <path class="spin__shadow" d="M 0 -62 L 53.7 31 L -53.7 31 Z"></path>
+          </g>
+        </g>
+        <g class="spin__rotor" data-spin-rotor>
+          <path class="spin__body" d="M 0 -62 L 53.7 31 L -53.7 31 Z"></path>
+          <circle class="spin__weight" cx="0" cy="-62" r="24"></circle>
+          <circle class="spin__weight" cx="53.7" cy="31" r="24"></circle>
+          <circle class="spin__weight" cx="-53.7" cy="31" r="24"></circle>
+          <circle class="spin__metal" cx="0" cy="-62" r="13"></circle>
+          <circle class="spin__metal" cx="53.7" cy="31" r="13"></circle>
+          <circle class="spin__metal" cx="-53.7" cy="31" r="13"></circle>
+        </g>
+        <circle class="spin__cap" r="22"></circle>
+        <circle class="spin__dot" r="7"></circle>
+      </svg>
+      <p class="toy__hint" data-spin-hint>잡고 휙 돌려 보세요</p>
+    </div>
+  </section>
+
+  <!-- 뉴턴의 요람 -->
+  <section class="toy toy--nc" id="nc" data-toy="cradle" aria-labelledby="nc-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">쇠구슬 · 다섯 개</p>
+      <h2 class="toy__title" id="nc-h">뉴턴의 요람</h2>
+      <p class="toy__body">끝 구슬을 끌어 올렸다 놓으면 반대쪽 끝 구슬이 튀어 나갑니다. 두 개를 들면 두 개가 나갑니다. 가운데 구슬들은 거의 움직이지 않습니다. 멈추기를 누르면 그 자리에서 멈춰서, 구슬을 끌어 옮길 수 있습니다.</p>
+      <div class="toy__actions">
+        <button class="chip" type="button" data-cradle-lift="1">하나 들었다 놓기</button>
+        <button class="chip" type="button" data-cradle-lift="2">둘 들었다 놓기</button>
+        <button class="chip" type="button" data-cradle-stop>멈추기</button>
+      </div>
+    </div>
+    <div class="cradle">
+      <svg class="cradle__svg" data-cradle viewBox="0 0 460 250" tabindex="0"
+           role="img" aria-label="뉴턴의 요람. 구슬을 끌어 올렸다 놓습니다. 스페이스는 하나, 엔터는 둘을 듭니다.">
+        <defs>
+          <radialGradient id="steel" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff"></stop>
+            <stop offset="45%" stop-color="#c9d2dc"></stop>
+            <stop offset="100%" stop-color="#5f6f80"></stop>
+          </radialGradient>
+        </defs>
+        <rect class="cradle__base" x="10" y="226" width="440" height="14" rx="7"></rect>
+        <path class="cradle__frame" d="M 20 226 L 20 26 L 440 26 L 440 226"></path>
+        <g data-cradle-strings></g>
+        <g data-cradle-balls></g>
+      </svg>
+      <p class="toy__hint" data-cradle-hint>끝 구슬을 끌어 올려 보세요</p>
+    </div>
+  </section>
+
+  <!-- 인피니티 큐브 -->
+  <section class="toy toy--ic" id="ic" data-toy="cube" aria-labelledby="ic-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">경첩 · 끝 없음</p>
+      <h2 class="toy__title" id="ic-h">인피니티 큐브</h2>
+      <p class="toy__body">접고 또 접어도 끝이 없습니다. 접힐 때 두 면이 맞부딪히는 순간 딸깍 소리가 나고, 접고 나면 새 면이 드러납니다. 누른 채로 쓸면 계속 접힙니다.</p>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">접은 횟수</span> <b data-cube-count>0번</b></p>
+      </div>
+    </div>
+    <div class="cube">
+      <svg class="cube__svg" data-cube viewBox="0 0 220 220" tabindex="0"
+           role="img" aria-label="인피니티 큐브. 누르면 접힙니다.">
+        <g data-cube-left>
+          <rect class="cube__face" x="30" y="30" width="78" height="78" rx="11" fill="#7c6cf5"></rect>
+          <rect class="cube__face" x="30" y="112" width="78" height="78" rx="11" fill="#7c6cf5"></rect>
+        </g>
+        <g data-cube-right>
+          <rect class="cube__face" x="112" y="30" width="78" height="78" rx="11" fill="#5b49d6"></rect>
+          <rect class="cube__face" x="112" y="112" width="78" height="78" rx="11" fill="#5b49d6"></rect>
+        </g>
+      </svg>
+      <p class="toy__hint" data-cube-hint>눌러서 접어 보세요</p>
+    </div>
+  </section>
+
+  <!-- 코일 스프링 -->
+  <section class="toy toy--cs" id="cs" data-toy="coil" aria-labelledby="cs-h">
+    <div class="toy__head">
+      <p class="u-label toy__kind">쇠 스프링 · 당기기</p>
+      <h2 class="toy__title" id="cs-h">코일 스프링</h2>
+      <p class="toy__body">오른쪽 손잡이를 당겼다 놓으면 늘었다 줄었다 하며 잦아듭니다. 길이가 빠르게 바뀌는 동안 쇠가 쓰르륵 울고, 늘었다 줄기를 뒤집는 순간마다 팅 소리가 납니다.</p>
+      <div class="toy__actions">
+        <p class="toy__stat"><span class="u-label">늘어남</span> <b data-coil-stretch>100%</b></p>
+      </div>
+    </div>
+    <div class="coil">
+      <svg class="coil__svg" data-coil viewBox="0 0 420 220" tabindex="0"
+           role="img" aria-label="코일 스프링. 오른쪽 손잡이를 당겼다 놓습니다. 스페이스로도 당깁니다.">
+        <rect class="coil__wall" x="26" y="50" width="16" height="120" rx="6"></rect>
+        <g data-coil-loops></g>
+        <g data-coil-grip>
+          <rect class="coil__grip" x="-6" y="-26" width="22" height="52" rx="8"></rect>
+        </g>
+      </svg>
+      <p class="toy__hint" data-coil-hint>손잡이를 당겼다 놓아 보세요</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="u-label">전부 브라우저 안에서 실시간 합성 · Web Audio API</p>
+  </footer>
+</main>
+
+<div class="trace" aria-hidden="true">
+  <span class="u-label trace__label">지금 나는 소리</span>
+  <canvas class="trace__canvas" data-trace></canvas>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/grab.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/squishy.js"></script>
+<script src="js/bubblewrap.js"></script>
+<script src="js/popit.js"></script>
+<script src="js/stressball.js"></script>
+<script src="js/kooshball.js"></script>
+<script src="js/bouncyball.js"></script>
+<script src="js/waxball.js"></script>
+<script src="js/slime-sound.js"></script>
+<script src="js/slime.js"></script>
+<script src="js/fidget.js"></script>
+<!-- 키네틱 샌드 조각의 물리. 오목한 조각은 poly-decomp가 볼록한 조각으로 나눠 준다. -->
+<script src="https://cdn.jsdelivr.net/npm/poly-decomp@0.3.0/build/decomp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+<script src="js/sand.js"></script>
+<script src="js/velcro.js"></script>
+<script src="js/spinner.js"></script>
+<script src="js/cradle.js"></script>
+<script src="js/popstrip.js"></script>
+<script src="js/magnets.js"></script>
+<script src="js/infinity.js"></script>
+<script src="js/coil.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

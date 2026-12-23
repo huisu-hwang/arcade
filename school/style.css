@@ -1,0 +1,492 @@
+/* 학교에서 살아남기 — 공책 위에 그린 것 같은 UI.
+ * 색은 전부 문구류에서 가져왔다: 갱지, 연필심, 빨간 첨삭펜, 형광펜. */
+
+:root{
+  --paper:#f2ecdd;
+  --paper-2:#e7dfcb;
+  --ink:#25242b;
+  --ink-2:#5c5a66;
+  --line:#c8bfa8;
+  --red:#dd4736;
+  --hl:#ffd23f;
+  --green:#3f9d6a;
+  --blue:#3d6ea8;
+  --purple:#7a5ac4;
+  --shadow:0 2px 0 rgba(37,36,43,.9);
+  --r:14px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  background:#15141a;
+  color:var(--ink);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+}
+
+#app{position:fixed;inset:0}
+#game{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+kbd{
+  font:inherit;font-size:.85em;font-weight:700;
+  background:var(--paper);border:2px solid var(--ink);border-radius:6px;
+  padding:1px 6px;box-shadow:0 2px 0 var(--ink);
+}
+
+/* ─────────── 공통 조각 ─────────── */
+
+.eyebrow{
+  font-size:12px;font-weight:800;letter-spacing:.18em;
+  color:var(--red);margin-bottom:6px;
+}
+.h{font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+.h em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-2)}
+
+.btn{
+  font:inherit;font-weight:800;font-size:16px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border:2.5px solid var(--ink);border-radius:12px;
+  background:var(--hl);color:var(--ink);cursor:pointer;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s,background .15s;
+}
+.btn:hover{background:#ffdd6b}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 4px 0 var(--ink);transform:none}
+.btn--ghost{background:var(--paper)}
+.btn--ghost:hover{background:#fff}
+.btn__cost{font-size:13px;opacity:.7}
+.btn__sub{display:block;font-size:11px;font-weight:700;opacity:.6;margin-top:2px}
+.btn--go{
+  width:100%;flex-direction:column;gap:0;padding:16px;font-size:20px;
+  background:var(--red);color:#fff;border-color:var(--ink);
+}
+.btn--go:hover{background:#ea5947}
+.btn--draw{padding:9px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* ─────────── 전투 HUD ─────────── */
+
+#hud{position:absolute;inset:0;pointer-events:none;font-weight:800}
+
+.hud__top{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;
+  background:rgba(242,236,221,.94);border:2.5px solid var(--ink);border-radius:999px;
+  padding:7px 8px 7px 16px;box-shadow:var(--shadow);
+}
+.period{display:flex;align-items:baseline;gap:3px;color:var(--ink)}
+.period b{font-size:24px;line-height:1}
+.period span{font-size:12px;color:var(--ink-2)}
+
+.bell{
+  position:relative;width:150px;height:16px;
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:999px;overflow:hidden;
+}
+.bell i{position:absolute;inset:0;width:100%;background:var(--red);transform-origin:left}
+.bell span{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:10px;color:var(--ink);
+}
+/* 보스 교시 — 시계가 아니라 백과사전의 남은 체력이다 */
+.bell--boss{border-color:#8a1f2e}
+.bell--boss i{background:#8a1f2e}
+.bell--boss span{color:#fffdf6;letter-spacing:.08em;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+
+.tally{
+  display:flex;align-items:center;gap:5px;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 13px;font-size:15px;
+}
+.tally__ico{font-size:12px}
+
+.hud__left{
+  position:absolute;left:16px;bottom:16px;
+  display:flex;flex-direction:column;gap:9px;
+  width:min(340px,46vw);
+}
+
+.hp{
+  position:relative;height:26px;
+  background:rgba(242,236,221,.94);border:2.5px solid var(--ink);border-radius:8px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.hp i{
+  position:absolute;inset:0;width:100%;background:var(--green);
+  transform-origin:left;transition:transform .15s;
+}
+.hp span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--ink)}
+
+.kit{display:flex;flex-wrap:wrap;gap:6px}
+.kit__i{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(242,236,221,.94);border:2px solid var(--ink);border-radius:8px;
+  padding:4px 8px;font-size:12px;box-shadow:0 2px 0 var(--ink);
+}
+.kit__i em{font-style:normal;font-size:15px;line-height:1}
+.kit__i b{font-size:11px;color:var(--red)}
+.kit__i--stat{background:rgba(231,223,203,.94)}
+.kit__i--stat b{color:var(--blue)}
+.kit__i--main{background:var(--hl);box-shadow:0 2px 0 var(--ink)}
+.kit__i--awake{background:#e2d3fb}
+.kit__i--awake b{color:var(--purple)}
+
+.hud__crew{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.crew__i{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(242,236,221,.94);border:2px solid var(--ink);border-radius:999px;
+  padding:4px 12px 4px 6px;font-size:12px;box-shadow:0 2px 0 var(--ink);
+}
+.crew__d{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+
+/* 오른쪽 위 조작 칩 — HUD 자체는 클릭을 안 받으니 여기만 되살린다 */
+.hud__menu{
+  position:absolute;top:14px;right:16px;
+  display:flex;gap:7px;pointer-events:auto;
+}
+.chipbtn{
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  padding:7px 12px;border:2.5px solid var(--ink);border-radius:999px;
+  background:rgba(242,236,221,.94);color:var(--ink);
+  box-shadow:0 2px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s,background .12s;
+}
+.chipbtn:hover{background:#fff}
+.chipbtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.chipbtn--armed{background:var(--red);color:#fff;border-color:var(--ink)}
+.chipbtn--armed:hover{background:#ea5947}
+
+.hud__place{
+  position:absolute;top:14px;left:16px;
+  background:var(--ink);color:var(--paper);border-radius:999px;
+  padding:6px 14px;font-size:12px;letter-spacing:.06em;
+}
+
+/* ─────────── 오버레이 화면 ─────────── */
+
+.screen{
+  position:absolute;inset:0;z-index:20;
+  display:grid;place-items:center;padding:24px;
+  background:rgba(21,20,26,.72);
+  animation:fade .18s ease-out;
+}
+@keyframes fade{from{opacity:0}}
+
+.screen__inner{
+  width:min(1180px,100%);max-height:100%;overflow:auto;
+  background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);
+  padding:30px;box-shadow:0 8px 0 rgba(0,0,0,.45);
+  background-image:repeating-linear-gradient(var(--paper) 0 30px,var(--line) 30px 31px);
+  text-align:center;
+}
+.screen__inner--sm{width:min(460px,100%)}
+.screen__title{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.screen__sub{font-size:14px;color:var(--ink-2);margin-top:6px;font-weight:600}
+
+/* 카드 */
+.cardrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.card{
+  position:relative;width:210px;min-height:230px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  padding:20px 16px;cursor:pointer;
+  background:#fffdf6;border:3px solid var(--ink);border-radius:12px;
+  box-shadow:0 5px 0 var(--ink);
+  transition:transform .1s,box-shadow .1s;
+  font:inherit;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 9px 0 var(--ink)}
+.card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.card__ico{font-size:44px;line-height:1;margin-top:4px}
+.card__name{font-size:19px;font-weight:900}
+.card__lv{
+  font-size:11px;font-weight:800;letter-spacing:.08em;
+  border-radius:999px;padding:2px 10px;border:2px solid var(--ink);
+}
+.card__lv--new{background:var(--hl)}
+.card__lv--up{background:var(--paper-2)}
+.card__desc{font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.5}
+.card--stat{background:#f0f4f8}
+/* 각성 — 판을 뒤집는 카드라 눈에 확 띄어야 한다 */
+.card--awake{
+  background:linear-gradient(160deg,#fff6d8,#ffe6f2 55%,#e6efff);
+  border-color:#7a5ac4;box-shadow:0 5px 0 #7a5ac4;
+  animation:awakeGlow 1.6s ease-in-out infinite;
+}
+.card--awake:hover{box-shadow:0 9px 0 #7a5ac4}
+.card--awake:active{box-shadow:0 2px 0 #7a5ac4}
+.card--awake .card__tag{background:#7a5ac4}
+.card--awake .card__lv{background:#7a5ac4;color:#fff;border-color:#25242b}
+.card--awake .card__name{font-size:21px}
+@keyframes awakeGlow{
+  0%,100%{filter:none}
+  50%{filter:brightness(1.06) saturate(1.15)}
+}
+
+.card--main{background:#fff8e0;border-color:#c9711f;box-shadow:0 5px 0 #c9711f}
+.card--main:hover{box-shadow:0 9px 0 #c9711f}
+.card--main:active{box-shadow:0 2px 0 #c9711f}
+.card--main .card__tag{background:#c9711f}
+
+.card--up{background:#eef2ff;border-color:#1d4ed8;box-shadow:0 5px 0 #1d4ed8}
+.card--up:hover{box-shadow:0 9px 0 #1d4ed8}
+.card--up:active{box-shadow:0 2px 0 #1d4ed8}
+.card--up .card__tag{background:#1d4ed8}
+.card__tag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:800;letter-spacing:.1em;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+
+/* 결과 */
+.res{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.res__cell{
+  min-width:130px;padding:16px 20px;
+  background:#fffdf6;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);
+}
+.res__cell b{display:block;font-size:34px;font-weight:900;line-height:1}
+.res__cell span{font-size:12px;font-weight:700;color:var(--ink-2)}
+.res__best{margin-top:16px;font-size:14px;font-weight:800;color:var(--red)}
+
+/* ─────────── 로비 ─────────── */
+
+.lobby{
+  position:absolute;inset:0;z-index:15;overflow:auto;
+  padding:26px clamp(16px,4vw,46px) 34px;
+  background:var(--paper);
+  background-image:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px);
+}
+.lobby__head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1120px;margin:0 auto 22px;
+}
+.lobby__title{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.lobby__title::after{content:"";display:block;height:9px;margin-top:-6px;background:var(--hl);border-radius:2px}
+
+.head__right{display:flex;align-items:center;gap:10px}
+
+.savebtn{
+  font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  padding:9px 16px;border:2.5px solid var(--ink);border-radius:999px;
+  background:#fffdf6;color:var(--ink);
+  box-shadow:0 3px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s,background .15s;
+  white-space:nowrap;
+}
+.savebtn:hover{background:#fff}
+.savebtn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.savebtn--done{background:var(--green);color:#fff}
+.savebtn--fail{background:var(--red);color:#fff}
+
+.wallet{
+  display:flex;align-items:center;gap:7px;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;
+}
+.wallet b{font-size:22px;font-weight:900;line-height:1}
+.wallet__u{font-size:11px;opacity:.7}
+
+/* 동네 문방구 가게 앞 — 반 배정 게시판 위에 걸린 그림 */
+.lobby__shop{
+  display:block;width:100%;max-width:1120px;height:auto;
+  margin:0 auto 20px;
+  border:3px solid var(--ink);border-radius:var(--r);
+  box-shadow:0 5px 0 var(--ink);
+  background:#f2ecdd;
+}
+
+.lobby__grid{
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start;
+}
+@media (max-width:860px){.lobby__grid{grid-template-columns:1fr}}
+
+.team,.roster{
+  background:#fffdf6;border:3px solid var(--ink);border-radius:var(--r);
+  padding:18px;box-shadow:0 5px 0 var(--ink);
+}
+.team__slots{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+
+.slot{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:11px;font:inherit;cursor:pointer;
+  background:var(--paper);border:2.5px dashed var(--line);border-radius:11px;
+  transition:border-color .12s,background .12s;
+}
+.slot:hover{border-color:var(--ink)}
+.slot--on{border-style:solid;border-color:var(--ink);background:#fff}
+.slot__d{
+  width:38px;height:38px;flex:none;border-radius:11px;border:2.5px solid var(--ink);
+  display:grid;place-items:center;font-size:19px;background:var(--paper-2);
+}
+.slot__t{min-width:0;flex:1}
+.slot__n{font-size:15px;font-weight:800;display:block}
+.slot__b{font-size:11.5px;font-weight:700;color:var(--green);display:block;margin-top:1px}
+.slot__x{font-size:11px;font-weight:700;color:var(--ink-2)}
+
+.team__note{
+  font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.55;
+  margin:-4px 0 14px;padding:0 2px;
+}
+.team__note b{color:var(--red)}
+
+.team__buffs{
+  font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.6;
+  padding:11px;background:var(--paper);border-radius:10px;margin-bottom:14px;
+}
+
+.team__h2{margin-top:18px}
+
+.roster__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+
+.tabs{display:flex;gap:6px;background:var(--paper);border-radius:11px;padding:4px}
+.tab{
+  font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  display:flex;align-items:baseline;gap:6px;
+  padding:7px 14px;border:2px solid transparent;border-radius:8px;
+  background:transparent;color:var(--ink-2);
+}
+.tab em{font-style:normal;font-size:11px;font-weight:700;opacity:.75}
+.tab:hover{color:var(--ink)}
+.tab--on{background:#fffdf6;border-color:var(--ink);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.roster__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+
+.fr{
+  position:relative;text-align:left;padding:12px;font:inherit;cursor:pointer;
+  background:var(--paper);border:2.5px solid var(--ink);border-radius:11px;
+  box-shadow:0 3px 0 var(--ink);transition:transform .1s,box-shadow .1s;
+}
+.fr:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.fr--locked{opacity:.44;cursor:default;box-shadow:none;border-style:dashed}
+.fr--locked:hover{transform:none;box-shadow:none}
+.fr--in{background:var(--hl)}
+.fr__top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.fr__d{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center;font-size:16px}
+.fr__n{font-size:14px;font-weight:800;line-height:1.2}
+.fr__lv{font-size:10px;font-weight:800;color:var(--ink-2)}
+.fr__act{font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.fr__buff{font-size:11.5px;font-weight:800;color:var(--green);margin-top:5px}
+.fr__rank{
+  position:absolute;top:-9px;right:8px;
+  font-size:9.5px;font-weight:800;letter-spacing:.08em;
+  border:2px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--paper);
+}
+.fr__rank--r2{background:#cfe2f5}
+.fr__rank--r3{background:#e2d3fb}
+.fr__shard{font-size:10.5px;font-weight:700;color:var(--purple);margin-top:4px}
+
+.lobby__foot{
+  max-width:1120px;margin:20px auto 0;text-align:center;
+  font-size:12.5px;font-weight:700;color:var(--ink-2);
+}
+
+/* 뽑기 결과 */
+.screen--draw .screen__inner{background-image:none}
+/* 문방구 앞 뽑기 기계 — 뽑을 때마다 한 번 덜컹인다 */
+.drawmachine{display:block;width:92px;height:auto;margin:-6px auto 6px}
+.drawmachine--spin{animation:crank .5s ease-out}
+@keyframes crank{
+  0%{transform:rotate(0)}
+  25%{transform:rotate(-7deg) translateY(-3px)}
+  50%{transform:rotate(6deg)}
+  75%{transform:rotate(-3deg)}
+  100%{transform:rotate(0)}
+}
+.drawcard{display:flex;flex-direction:column;align-items:center;gap:10px;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.drawcard__d{width:88px;height:88px;border-radius:22px;border:3px solid var(--ink);display:grid;place-items:center;font-size:44px}
+.drawcard__rank{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.drawcard__n{font-size:30px;font-weight:900}
+.drawcard__m{font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.6}
+.drawcard__m b{color:var(--green)}
+
+@media (max-width:640px){
+  .screen__inner{padding:22px 16px}
+  .screen__title{font-size:26px}
+  .card{width:100%;max-width:300px;min-height:0}
+  .lobby__title{font-size:30px}
+  .hud__left{max-width:64vw}
+  .hud__crew{display:none}
+  .bell{width:96px}
+}
+
+/* ─────────── 레벨 ───────────
+ * 화면 맨 위의 형광펜 줄이 연필을 주울 때마다 찬다. */
+.xp{
+  position:absolute;top:0;left:0;right:0;height:7px;
+  background:rgba(37,36,43,.45);
+}
+.xp i{
+  position:absolute;inset:0;background:var(--hl);
+  transform-origin:left;transform:scaleX(0);transition:transform .12s linear;
+  box-shadow:0 0 8px rgba(255,210,63,.7);
+}
+.lvl{
+  font-size:12px;font-weight:800;line-height:1;
+  background:var(--hl);border:2px solid var(--ink);border-radius:999px;padding:4px 9px;
+  margin-left:-8px;
+}
+.lvl b{font-size:15px}
+
+/* 교시 안내 띠 — 종이 치면 잠깐 내려왔다 올라간다 */
+.banner{
+  position:absolute;top:96px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:rgba(242,236,221,.96);border:3px solid var(--ink);border-radius:14px;
+  padding:10px 26px;box-shadow:0 4px 0 var(--ink);
+  white-space:nowrap;
+}
+.banner__t{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.banner__s{font-size:13px;font-weight:800;color:var(--ink-2)}
+.banner--boss{background:#8a1f2e;color:#fffdf6}
+.banner--boss .banner__s{color:#ffd7d0}
+.banner__h{
+  margin-top:4px;font-size:12px;font-weight:800;
+  background:#fffdf6;color:#8a1f2e;border-radius:999px;padding:3px 12px;
+}
+.banner--on{animation:bannerIn 1.6s ease both}
+.banner--boss.banner--on{animation-duration:3.4s}
+@keyframes bannerIn{
+  0%{opacity:0;transform:translate(-50%,-14px)}
+  12%{opacity:1;transform:translate(-50%,0)}
+  82%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,-8px)}
+}
+
+/* ─────────── 폰 화면 손질 ───────────
+ * 375px 폭에서 상단 바가 ⏸·새로 시작 칩과 겹쳤고,
+ * 쉬는 시간 카드는 세로로 쌓여 아래 두세 장이 화면 밖으로 밀려났다. */
+@media (max-width:640px){
+  /* 첫 줄: 장소 · 조작 칩 / 둘째 줄: 교시 · 종 · 연필 */
+  .hud__place{top:12px;left:12px;padding:5px 11px;font-size:11px}
+  .hud__menu{top:10px;right:12px;gap:6px}
+  .chipbtn{padding:6px 10px;font-size:11px}
+  .hud__top{top:52px;gap:10px;padding:5px 6px 5px 12px}
+  .period b{font-size:20px}
+  .banner{top:118px;padding:8px 18px}
+  .banner__t{font-size:20px}
+
+  /* 학용품 칩은 아이콘과 레벨만 — 열 개가 넘어가면 화면 아래를 다 덮는다 */
+  .kit__n{display:none}
+  .kit__i{padding:3px 6px;gap:3px}
+
+  /* 카드: 세로로 긴 카드 대신 아이콘 왼쪽 · 글 오른쪽으로 납작하게 */
+  .cardrow{gap:9px;margin-top:16px}
+  .card{
+    width:100%;max-width:none;min-height:0;
+    display:grid;grid-template-columns:44px 1fr;
+    grid-template-areas:"ico name" "ico lv" "ico desc";
+    align-items:center;justify-items:start;text-align:left;
+    column-gap:12px;row-gap:3px;padding:16px 14px 12px;
+  }
+  .card__ico{grid-area:ico;font-size:34px;margin:0;justify-self:center}
+  .card__name{grid-area:name;font-size:16px}
+  .card--awake .card__name{font-size:17px}
+  .card__lv{grid-area:lv}
+  .card__desc{grid-area:desc;font-size:12px;line-height:1.4}
+  .card__tag{left:12px;transform:none}
+}

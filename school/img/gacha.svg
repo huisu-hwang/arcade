@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" role="img" aria-label="문방구 앞 뽑기 기계">
+<ellipse cx="110" cy="266" rx="70" ry="9" fill="#25242b" opacity=".15"/>
+<rect x="47.0" y="248.0" width="126.0" height="14.0" rx="4.2" fill="#8a8494" stroke="#25242b" stroke-width="4.2"/>
+<rect x="55.4" y="133.2" width="109.2" height="117.6" rx="11.2" fill="#dd4736" stroke="#25242b" stroke-width="4.2"/>
+<rect x="63.8" y="141.6" width="11.2" height="95.2" rx="5.6" fill="#fff" opacity=".28"/>
+<rect x="76.4" y="147.2" width="67.2" height="30.8" rx="5.6" fill="#fffdf6" stroke="#25242b" stroke-width="3.5"/>
+<text x="110.0" y="170.3" text-anchor="middle" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="900" font-size="19.6" fill="#25242b">100원</text>
+<circle cx="110.0" cy="203.2" r="18.2" fill="#d9d4dd" stroke="#25242b" stroke-width="4.2"/>
+<rect x="94.6" y="199.0" width="30.8" height="8.4" rx="4.2" fill="#25242b"/>
+<rect x="90.4" y="228.4" width="39.2" height="16.8" rx="7.0" fill="#25242b"/>
+<circle cx="110.0" cy="85.6" r="56.0" fill="#e8f3fa" stroke="#25242b" stroke-width="4.2"/>
+<clipPath id="cp19856651033600"><circle cx="129.9" cy="81.2" r="13.3"/></clipPath>
+<circle cx="129.9" cy="81.2" r="13.3" fill="#fffdf6"/>
+<rect x="116.6" y="67.9" width="26.6" height="13.3" fill="#dd4736" clip-path="url(#cp19856651033600)"/>
+<circle cx="129.9" cy="81.2" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033601"><circle cx="118.2" cy="124.5" r="13.3"/></clipPath>
+<circle cx="118.2" cy="124.5" r="13.3" fill="#fffdf6"/>
+<rect x="104.9" y="111.2" width="26.6" height="13.3" fill="#ffd23f" clip-path="url(#cp19856651033601)"/>
+<circle cx="118.2" cy="124.5" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033602"><circle cx="83.4" cy="117.6" r="13.3"/></clipPath>
+<circle cx="83.4" cy="117.6" r="13.3" fill="#fffdf6"/>
+<rect x="70.1" y="104.3" width="26.6" height="13.3" fill="#3d6ea8" clip-path="url(#cp19856651033602)"/>
+<circle cx="83.4" cy="117.6" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033603"><circle cx="97.5" cy="74.8" r="13.3"/></clipPath>
+<circle cx="97.5" cy="74.8" r="13.3" fill="#fffdf6"/>
+<rect x="84.2" y="61.5" width="26.6" height="13.3" fill="#3f9d6a" clip-path="url(#cp19856651033603)"/>
+<circle cx="97.5" cy="74.8" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033604"><circle cx="72.5" cy="84.1" r="13.3"/></clipPath>
+<circle cx="72.5" cy="84.1" r="13.3" fill="#fffdf6"/>
+<rect x="59.2" y="70.8" width="26.6" height="13.3" fill="#7a5ac4" clip-path="url(#cp19856651033604)"/>
+<circle cx="72.5" cy="84.1" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033605"><circle cx="139.5" cy="107.0" r="13.3"/></clipPath>
+<circle cx="139.5" cy="107.0" r="13.3" fill="#fffdf6"/>
+<rect x="126.2" y="93.7" width="26.6" height="13.3" fill="#ff8fb1" clip-path="url(#cp19856651033605)"/>
+<circle cx="139.5" cy="107.0" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<clipPath id="cp19856651033606"><circle cx="106.3" cy="100.4" r="13.3"/></clipPath>
+<circle cx="106.3" cy="100.4" r="13.3" fill="#fffdf6"/>
+<rect x="93.0" y="87.1" width="26.6" height="13.3" fill="#c9711f" clip-path="url(#cp19856651033606)"/>
+<circle cx="106.3" cy="100.4" r="13.3" fill="none" stroke="#25242b" stroke-width="2.8"/>
+<path d="M75.3 66.0 A40.3 40.3 0 0 1 104.4 40.8" fill="none" stroke="#fff" stroke-width="7.0" stroke-linecap="round" opacity=".85"/>
+<rect x="82.0" y="15.6" width="56.0" height="19.6" rx="5.6" fill="#ffd23f" stroke="#25242b" stroke-width="4.2"/>
+</svg>

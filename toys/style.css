@@ -1,0 +1,829 @@
+/* ── 토큰 ────────────────────────────────────────────────
+   사출 성형 플라스틱: 채도 높은 단색 + blur 없는 단단한 모서리 그림자.
+   누를 수 있는 것은 전부 아래쪽에 두께를 가지고, 누르면 그 두께만큼 내려앉는다. */
+:root {
+  --paper:      #ede9f5;
+  --paper-dim:  #ded8ee;
+  --card:       #f7f5fc;
+  --ink:        #1b1533;
+  --ink-soft:   #6b6188;
+
+  /* 밝은 면(장난감 본체) / 두께(아래 그림자) / 글자용(밝은 배경 위에서 읽히는 농도) */
+  --kb:  #3b4de8;  --kb-deep: #2432ab;  --kb-ink: #2c3bc4;
+  --sq:  #ff4d3d;  --sq-deep: #c02a1d;  --sq-ink: #d1301d;
+  --wr:  #2fd4c8;  --wr-deep: #159c93;  --wr-ink: #0d7a72;
+  --fd:  #ffc93c;  --fd-deep: #c8940f;  --fd-ink: #8a6300;
+  --pi:  #b24be8;  --pi-deep: #7a22a8;  --pi-ink: #7d2ba8;
+  --bl:  #ff8a3d;  --bl-deep: #c85a0f;  --bl-ink: #ad530b;
+  --sl:  #7be04a;  --sl-deep: #47a81c;  --sl-ink: #3d7a17;
+  /* 왁스만 플라스틱이 아니다. 채도 대신 상아빛 결과 어두운 받침으로 구분한다. */
+  --wx:  #ecd9a8;  --wx-deep: #a8874a;  --wx-ink: #7a5a1f;  --wx-tray: #35291d;
+  --ks:  #58b7ff;  --ks-deep: #2b7fc4;  --ks-ink: #1f6aa8;
+  --vc:  #a3b43c;  --vc-deep: #6f7d1e;  --vc-ink: #5a6618;
+  --sp:  #ff5fa8;  --sp-deep: #c22a74;  --sp-ink: #b3246a;
+  /* 요람 구슬도 플라스틱이 아니다. 쇠라서 무채색으로 둔다. */
+  --nc:  #9aaabb;  --nc-deep: #5f6f80;  --nc-ink: #4d5d6e;
+  --pp:  #39d98a;  --pp-deep: #17a865;  --pp-ink: #0e7a49;
+  --ic:  #7c6cf5;  --ic-deep: #4a3ab8;  --ic-ink: #4b3bc0;
+  /* 자석 구슬과 스프링도 쇠다. 요람과 같은 무채색 집안에 둔다. */
+  --mb:  #5d6b7c;  --mb-ink: #46525f;
+  --cs:  #b9c0cc;  --cs-deep: #7d8796;  --cs-ink: #5b6472;
+
+  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
+
+  --rail-w: 208px;
+  --trace-h: 78px;
+  --lift: 5px;              /* 플라스틱 두께 */
+  --r: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.u-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 60;
+  background: var(--ink); color: var(--paper);
+  padding: 10px 16px; border-radius: 0 0 var(--r) 0;
+}
+.skip:focus { left: 0; }
+
+:where(button, a, input, canvas):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ── 좌측 레일 ─────────────────────────────────────────── */
+.rail {
+  position: fixed; inset: 0 auto var(--trace-h) 0;
+  width: var(--rail-w);
+  display: flex; flex-direction: column;
+  padding: 28px 20px 20px;
+  border-right: 1px solid var(--paper-dim);
+  background: var(--paper);
+  z-index: 20;
+}
+.rail__mark {
+  font-family: var(--mono); font-size: 18px; letter-spacing: -2px;
+  color: var(--ink); margin-bottom: 18px;
+}
+/* 장난감이 열두 개라 화면이 낮으면 목록이 넘친다. 음량 칸은 두고 목록만 스크롤한다. */
+.rail__list {
+  list-style: none; margin: 0 -8px 12px; padding: 0 8px;
+  flex: 1; min-height: 0; overflow-y: auto;
+}
+.rail__list li + li { margin-top: 1px; }
+/* 묶음 이름 — 만지는 방식이 같은 것끼리 모았다 */
+.rail__group { margin: 14px 0 3px; }
+.rail__group:first-child { margin-top: 0; }
+.rail__group .u-label { font-size: 10px; }
+
+.rail__link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 10px; margin-left: -10px;
+  border-radius: 10px;
+  color: var(--ink-soft); text-decoration: none;
+  font-weight: 600; font-size: 14px;
+  transition: color .15s, background .15s;
+}
+.rail__link:hover { color: var(--ink); background: var(--paper-dim); }
+.rail__link[aria-current='true'] { color: var(--ink); background: var(--paper-dim); }
+
+.rail__dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.rail__dot--kb { background: var(--kb); }
+.rail__dot--sq { background: var(--sq); }
+.rail__dot--wr { background: var(--wr); }
+.rail__dot--fd { background: var(--fd); }
+.rail__dot--pi { background: var(--pi); }
+.rail__dot--bl { background: var(--bl); }
+.rail__dot--sl { background: var(--sl); }
+.rail__dot--wx { background: var(--wx-deep); }
+.rail__dot--ks { background: var(--ks); }
+.rail__dot--vc { background: var(--vc); }
+.rail__dot--sp { background: var(--sp); }
+.rail__dot--nc { background: var(--nc-deep); }
+.rail__dot--pp { background: var(--pp); }
+.rail__dot--mb { background: var(--mb); }
+.rail__dot--ic { background: var(--ic); }
+.rail__dot--cs { background: var(--cs-deep); }
+
+.rail__audio { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.rail__vol { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.rail__vol input { width: 100%; accent-color: var(--ink); }
+
+/* ── 공통 칩 버튼 ─────────────────────────────────────── */
+.chip {
+  font: inherit; font-weight: 700; font-size: 14px;
+  color: var(--ink); background: var(--card);
+  border: 1px solid var(--paper-dim);
+  border-radius: 10px;
+  padding: 7px 13px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--paper-dim);
+  transition: transform .08s, box-shadow .08s, background .12s;
+}
+.chip:hover:not(:disabled) { background: #fff; }
+.chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-dim); }
+.chip:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.chip[aria-pressed='true'] {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  box-shadow: 0 3px 0 #000;
+}
+.chip__sub {
+  display: block; font-family: var(--mono); font-size: 10px;
+  font-weight: 500; letter-spacing: .08em; opacity: .62; margin-top: 1px;
+}
+
+/* ── 페이지 골격 ──────────────────────────────────────── */
+.page {
+  margin-left: var(--rail-w);
+  padding: 0 clamp(20px, 5vw, 72px) calc(var(--trace-h) + 40px);
+  max-width: 1180px;
+}
+
+/* ── 헤더 ─────────────────────────────────────────────── */
+.deck { padding: clamp(56px, 10vh, 104px) 0 clamp(40px, 7vh, 72px); max-width: 660px; }
+.deck__eyebrow { display: block; margin: 0 0 20px; }
+.deck__title {
+  margin: 0 0 22px;
+  font-size: clamp(46px, 8.4vw, 92px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -0.045em;
+}
+.deck__body { margin: 0 0 32px; font-size: 17px; max-width: 46ch; color: #3a3358; }
+.deck__note { margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+.starter {
+  position: relative;
+  font: inherit; font-weight: 800; font-size: 17px;
+  color: var(--paper); background: var(--ink);
+  border: 0; border-radius: 999px;
+  padding: 16px 34px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #000;
+  transition: transform .08s, box-shadow .08s;
+}
+.starter:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 0 0 #000; }
+.starter:disabled {
+  cursor: default; background: var(--card); color: var(--ink-soft);
+  box-shadow: 0 6px 0 var(--paper-dim);
+}
+.starter__ring {
+  position: absolute; inset: -8px; border-radius: 999px;
+  border: 2px solid var(--ink); opacity: .25;
+  animation: pulse 2.4s ease-out infinite;
+}
+.starter:disabled .starter__ring { display: none; }
+@keyframes pulse {
+  0%   { transform: scale(.96); opacity: .3; }
+  70%  { transform: scale(1.06); opacity: 0; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+
+/* ── 장난감 섹션 공통 ─────────────────────────────────── */
+.toy {
+  padding: clamp(40px, 6vh, 68px) 0;
+  border-top: 1px solid var(--paper-dim);
+}
+.toy__head { max-width: 620px; margin-bottom: 34px; }
+.toy__kind { display: block; margin: 0 0 10px; }
+.toy__title {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.6vw, 46px);
+  font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+}
+.toy__body { margin: 0; color: #3a3358; max-width: 48ch; }
+.toy--kb .toy__title { color: var(--kb-ink); }
+.toy--sq .toy__title { color: var(--sq-ink); }
+.toy--wr .toy__title { color: var(--wr-ink); }
+.toy--fd .toy__title { color: var(--fd-ink); }
+.toy--pi .toy__title { color: var(--pi-ink); }
+.toy--bl .toy__title { color: var(--bl-ink); }
+.toy--sl .toy__title { color: var(--sl-ink); }
+.toy--wx .toy__title { color: var(--wx-ink); }
+.toy--ks .toy__title { color: var(--ks-ink); }
+.toy--vc .toy__title { color: var(--vc-ink); }
+.toy--sp .toy__title { color: var(--sp-ink); }
+.toy--nc .toy__title { color: var(--nc-ink); }
+.toy--pp .toy__title { color: var(--pp-ink); }
+.toy--mb .toy__title { color: var(--mb-ink); }
+.toy--ic .toy__title { color: var(--ic-ink); }
+.toy--cs .toy__title { color: var(--cs-ink); }
+
+.switches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+/* 고를 축이 둘 이상일 때. 무엇을 고르는 중인지 줄머리에 밝혀 둔다. */
+.modes { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.modes__row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.modes__key { flex: none; width: 30px; }
+.modes .switches { margin-top: 0; }
+
+/* ── 키보드 ───────────────────────────────────────────── */
+.kb {
+  --ku: clamp(19px, 3.1vw, 42px);
+  --kg: 4px;
+  display: inline-block;
+  padding: clamp(10px, 1.4vw, 18px);
+  border-radius: 18px;
+  background: var(--kb);
+  box-shadow: 0 10px 0 var(--kb-deep);
+  max-width: 100%;
+}
+.kb__board { display: flex; flex-direction: column; gap: var(--kg); }
+.kb__row { display: flex; gap: var(--kg); }
+
+.kb__key {
+  --w: 1;
+  width: calc(var(--w) * var(--ku) + (var(--w) - 1) * var(--kg));
+  height: var(--ku);
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: clamp(8px, 1.05vw, 12px);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 0;
+  border-radius: calc(var(--ku) * 0.18);
+  cursor: pointer;
+  box-shadow: 0 var(--lift) 0 #b9b0d6;
+  transition: box-shadow .04s linear, transform .04s linear;
+  user-select: none; touch-action: manipulation;
+}
+.kb__key.is-down {
+  transform: translateY(var(--lift));
+  box-shadow: 0 0 0 #b9b0d6;
+  background: #fff;
+}
+.kb__key--space { color: transparent; }
+
+/* ── 말랑이 ───────────────────────────────────────────── */
+.squish {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  padding: clamp(28px, 5vw, 56px) 0;
+}
+.squish__blob {
+  --squish: 0;
+  width: clamp(180px, 34vw, 280px);
+  aspect-ratio: 1;
+  border: 0; padding: 0;
+  border-radius: 42%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 46%),
+    var(--sq);
+  box-shadow: 0 14px 0 var(--sq-deep);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.squish__blob.is-squeezed { cursor: grabbing; box-shadow: 0 6px 0 var(--sq-deep); }
+
+.squish__face {
+  display: flex; align-items: center; justify-content: center;
+  gap: 15%; position: relative; height: 100%;
+}
+.squish__eye {
+  width: 13px; height: calc(20px - var(--squish) * 12px);
+  border-radius: 999px; background: #4a1109;
+  transform: translateY(-14%);
+  flex: none;
+}
+.squish__mouth {
+  position: absolute; left: 50%; top: 60%;
+  width: calc(34px + var(--squish) * 26px);
+  height: calc(16px - var(--squish) * 9px);
+  transform: translateX(-50%);
+  border-radius: 0 0 999px 999px;
+  background: #4a1109;
+}
+.squish__hint { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.squish__eye, .squish__mouth { background: var(--sq-face, #4a1109); }
+
+/* 말랑이 종류 — 본체 색만 바꾼다. 변수는 이 안에서만 덮어쓰므로 목차 색은 그대로다. */
+.squish--slow   { --sq: #ffd3a6; --sq-deep: #d39556; --sq-face: #6b3a12; }
+.squish--water  { --sq: rgba(86, 196, 250, .82); --sq-deep: #2a86c2; --sq-face: #0d4466; }
+.squish--squeak { --sq: #ff7cc6; --sq-deep: #c23d8c; --sq-face: #5a0f3a; }
+.squish--water .squish__blob {
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,.85), rgba(255,255,255,0) 30%),
+    radial-gradient(circle at 70% 78%, rgba(255,255,255,.25), rgba(255,255,255,0) 40%),
+    var(--sq);
+}
+
+/* ── 뽁뽁이 ───────────────────────────────────────────── */
+/* 제목 아래 붙는 조작 줄과 그 안의 수치, 장난감 아래 안내 문구 — 여러 장난감이 같이 쓴다 */
+.toy__actions {
+  display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-top: 20px;
+}
+.toy__stat { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.toy__stat b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.toy__hint { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.wrap__count { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.wrap__count b { font-family: var(--mono); font-size: 17px; font-weight: 700; }
+
+.wrap {
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 18px;
+  background: var(--wr);
+  box-shadow: 0 10px 0 var(--wr-deep);
+}
+.wrap__sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: clamp(5px, .8vw, 9px);
+}
+.wrap__bubble {
+  aspect-ratio: 1;
+  border: 0; padding: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,.9), rgba(255,255,255,.1) 52%),
+    #b8f2ec;
+  box-shadow: 0 3px 0 rgba(10,80,75,.45);
+  cursor: pointer;
+  touch-action: none;
+  transition: transform .09s, box-shadow .09s, background .12s;
+}
+.wrap__bubble:hover:not(.is-popped) { transform: translateY(-1px); }
+.wrap__bubble.is-popped {
+  --tilt: 0deg;
+  background: rgba(12,90,85,.30);
+  box-shadow: none;
+  transform: scale(.8) rotate(var(--tilt));
+  cursor: default;
+}
+.wrap__clear {
+  margin: 16px 0 2px; text-align: center;
+  font-weight: 800; color: #063a37; opacity: 0;
+  transition: opacity .3s;
+}
+.toy.is-clear .wrap__clear { opacity: 1; }
+
+/* ── 팝잇 ─────────────────────────────────────────────── */
+.popit {
+  display: inline-block; max-width: 100%;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 26px;
+  background: var(--pi);
+  box-shadow: 0 10px 0 var(--pi-deep);
+}
+.popit__pad {
+  --cols: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+}
+.popit__bump {
+  width: clamp(30px, 5.6vw, 56px);
+  aspect-ratio: 1;
+  border: 0; padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.85), rgba(255,255,255,.05) 58%),
+    #d78bf5;
+  box-shadow: 0 4px 0 rgba(58,8,86,.42);
+  transition: transform .07s, box-shadow .07s, background .1s;
+}
+/* 눌러 넣으면 볼록이 오목으로 뒤집힌다 */
+.popit__bump.is-in {
+  background:
+    radial-gradient(circle at 66% 74%, rgba(255,255,255,.42), rgba(255,255,255,0) 56%),
+    #8e33c4;
+  box-shadow: inset 0 4px 6px rgba(40,4,60,.55);
+  transform: translateY(3px) scale(.94);
+}
+
+/* ── 공놀이 ───────────────────────────────────────────── */
+.balls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ballpod {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 24px 18px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--paper-dim);
+  box-shadow: 0 6px 0 var(--paper-dim);
+}
+.ballpod__stage {
+  height: 210px; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.ballpod__name { margin: 0; font-size: 14px; font-weight: 700; }
+.ballpod__hint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+/* 스트레스볼 */
+.stress {
+  --grip: 0;
+  width: 168px; aspect-ratio: 1;
+  border: 0; padding: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 27%, rgba(255,255,255,.6), rgba(255,255,255,0) 50%),
+    var(--bl);
+  box-shadow: 0 12px 0 var(--bl-deep);
+  cursor: pointer; touch-action: none;
+  will-change: transform;
+}
+.stress.is-held { box-shadow: 0 5px 0 var(--bl-deep); }
+.stress__skin {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  /* 쥐면 표면에 주름이 잡힌다 */
+  background: repeating-radial-gradient(
+    circle at 50% 62%,
+    rgba(140,50,0,calc(var(--grip) * .16)) 0 6px,
+    rgba(255,255,255,0) 6px 15px);
+}
+
+/* 쿠시볼 */
+.koosh { width: 200px; height: 200px; touch-action: none; cursor: crosshair; overflow: visible; }
+.koosh__core { fill: var(--bl-deep); }
+
+/* 탱탱볼 */
+.bouncy {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--paper-dim);
+  box-shadow: 0 6px 0 var(--paper-dim);
+}
+.bouncy__arena {
+  position: relative;
+  height: clamp(200px, 30vh, 280px);
+  border-radius: 12px;
+  background: var(--paper-dim);
+  box-shadow: inset 0 3px 0 rgba(27,21,51,.10);
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+}
+.bouncy__ball {
+  position: absolute; top: 0; left: 0;
+  width: 52px; height: 52px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.75), rgba(255,255,255,0) 52%),
+    var(--bl);
+  box-shadow: 0 3px 0 var(--bl-deep);
+  will-change: transform;
+}
+.bouncy__ball.is-held { cursor: grabbing; }
+.bouncy__hint {
+  position: absolute; inset: auto 0 12px 0; margin: 0;
+  text-align: center; font-size: 13px; color: var(--ink-soft);
+  pointer-events: none;
+}
+.bouncy__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 4px 2px;
+}
+
+/* ── 왁스 뿌수기 볼 ───────────────────────────────────── */
+.wax { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.wax__svg {
+  width: min(420px, 100%); height: auto;
+  cursor: pointer; touch-action: manipulation;
+}
+
+.wax__tray { fill: var(--wx-tray); }
+.wax__ball { fill: url(#waxSkin); }
+/* 금은 왁스가 깨진 자리라 표면보다 어둡고, 가늘게 파여 있다 */
+.wax__crack {
+  fill: none;
+  stroke: #6e5320;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .72;
+}
+.wax__shard {
+  fill: url(#waxSkin);
+  stroke: var(--wx-deep);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.wax__shard:hover { stroke: #6e5320; stroke-width: 1.6; }
+
+/* 왁스볼 종류 — 겉색은 js가 #waxSkin 그라디언트를 바꿔 칠하고, 여기서는 테두리와 무늬만 맡는다 */
+.wax__glints { display: none; pointer-events: none; }
+.wax__spark { pointer-events: none; }
+.wax--glitter .wax__glints { display: inline; }
+.wax--glitter .wax__shard { stroke: #e7b400; }
+.wax--hard .wax__crack { stroke: #4a2c0b; stroke-width: 2.2; }
+.wax--hard .wax__shard { stroke: #6e4515; }
+/* 껍질 — 얇은 껍데기라 가장자리가 밝게 비친다 */
+.wax--shell .wax__ball { stroke: #ffffff; stroke-width: 3; stroke-opacity: .7; }
+.wax--shell .wax__crack { stroke-width: 1.1; opacity: .6; }
+.wax--shell .wax__shard { stroke: #bfa983; }
+
+/* ── 키네틱 샌드 ──────────────────────────────────────── */
+.sand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sand__canvas {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 420 / 240;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ── 찍찍이 ───────────────────────────────────────────── */
+.velcro { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.velcro__svg { width: min(420px, 100%); height: auto; touch-action: none; }
+.velcro__base { fill: #3b3752; }
+.velcro__strap { fill: none; stroke: var(--vc); stroke-width: 30; }
+/* 끈 겉면의 고리 결 */
+.velcro__loops {
+  fill: none;
+  stroke: #dbe68a;
+  stroke-width: 22;
+  stroke-dasharray: 1.4 3;
+  opacity: .4;
+}
+.velcro__stitch { stroke: #dbe68a; stroke-width: 2; stroke-dasharray: 3 3; }
+.velcro__tab { fill: var(--vc-deep); cursor: grab; }
+
+/* ── 피젯 스피너 ──────────────────────────────────────── */
+.spin { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.spin__svg { width: min(280px, 100%); height: auto; touch-action: none; cursor: grab; overflow: visible; }
+.spin__svg:active { cursor: grabbing; }
+.spin__shadow { fill: var(--sp-deep); stroke: var(--sp-deep); stroke-width: 56; stroke-linejoin: round; }
+.spin__body { fill: var(--sp); stroke: var(--sp); stroke-width: 56; stroke-linejoin: round; }
+.spin__weight { fill: var(--sp-deep); }
+.spin__metal { fill: #e4dff0; }
+.spin__cap { fill: #f3effa; stroke: var(--sp-deep); stroke-width: 3; }
+.spin__dot { fill: var(--sp-deep); }
+/* 빨리 돌면 눈이 날개를 따라가지 못한다 */
+.spin.is-fast .spin__rotor { filter: blur(1.4px); }
+
+/* ── 뉴턴의 요람 ──────────────────────────────────────── */
+.cradle { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cradle__svg { width: min(460px, 100%); height: auto; touch-action: none; }
+.cradle__frame { fill: none; stroke: var(--nc-deep); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.cradle__base { fill: var(--nc-deep); }
+.cradle__string { stroke: #7a748f; stroke-width: 1.2; }
+.cradle__ball { fill: url(#steel); stroke: #4d5d6e; stroke-width: .8; cursor: grab; }
+
+/* ── 포피트 팔찌 ──────────────────────────────────────── */
+.strip { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.strip__svg { width: min(420px, 100%); height: auto; touch-action: none; }
+.strip__band { fill: none; stroke: var(--pp-deep); stroke-width: 36; stroke-linecap: round; }
+.strip__cell {
+  fill: #9df0c6;
+  stroke: rgba(8,70,45,.25);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill .1s, r .08s;
+}
+.strip__cell:hover { fill: #c4f7de; }
+/* 눌러 넣으면 가라앉아 어두워진다 */
+.strip__cell.is-in { fill: var(--pp-deep); r: 12; stroke: rgba(8,70,45,.5); }
+
+/* ── 자석 구슬 ────────────────────────────────────────── */
+.magnet { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.magnet__svg { width: min(420px, 100%); height: auto; touch-action: none; cursor: grab; }
+.magnet__svg:active { cursor: grabbing; }
+.magnet__desk { fill: var(--paper-dim); }
+.magnet__ball { fill: url(#chrome); stroke: #3c4652; stroke-width: .8; }
+
+/* ── 인피니티 큐브 ────────────────────────────────────── */
+.cube { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cube__svg { width: min(220px, 70%); height: auto; touch-action: none; cursor: pointer; }
+.cube__face { stroke: rgba(20,10,60,.3); stroke-width: 1.5; }
+
+/* ── 코일 스프링 ──────────────────────────────────────── */
+.coil { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.coil__svg { width: min(420px, 100%); height: auto; touch-action: none; }
+.coil__wall { fill: var(--ink); }
+/* 코일 한 바퀴 — 철사라 칠하지 않고 선으로만 그린다 */
+.coil__loop { fill: none; stroke: var(--cs-deep); stroke-width: 4; }
+.coil__grip { fill: var(--ink); cursor: grab; }
+.coil__grip:active { cursor: grabbing; }
+
+/* ── 슬라임 ───────────────────────────────────────────── */
+.slime { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.slime__svg {
+  width: min(420px, 100%); height: auto;
+  touch-action: none; cursor: grab;
+}
+.slime__svg:active { cursor: grabbing; }
+.slime__base { fill: var(--sl-deep); }
+.slime__body { fill: var(--sl); }
+.slime__gloss { fill: rgba(255,255,255,.5); }
+.slime__tex { fill: none; pointer-events: none; }
+
+/* 슬라임 종류 — 몸통 색과 속 무늬만 바꾼다. 모양은 같은 경로를 쓴다. */
+.slime--crunch .slime__body { fill: #86cdf5; }
+.slime--crunch .slime__base { fill: #4b9ccc; }
+.slime--crunch .slime__tex  { fill: url(#slimeBeads); }
+
+.slime--sherbet .slime__body { fill: #ffb3cf; }
+.slime--sherbet .slime__base { fill: #e27aa2; }
+.slime--sherbet .slime__tex  { fill: url(#slimeFrost); }
+
+/* 슬랑이 — 두꺼운 겉껍질이 속 슬라임을 감싼다 */
+.slime--slang .slime__body {
+  fill: #c3a6ff;
+  stroke: #7d55d9; stroke-width: 9; stroke-linejoin: round;
+}
+.slime--slang .slime__base { fill: #6a43c4; }
+.slime--slang .slime__gloss { fill: rgba(255,255,255,.75); }
+.slime__hint { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+/* ── 딸깍이 ───────────────────────────────────────────── */
+.fidget {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+.pod {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 22px 18px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--paper-dim);
+  box-shadow: 0 6px 0 var(--paper-dim);
+}
+/* 조작부 높이가 제각각이라 라벨 줄이 어긋난다. 무대 높이를 고정해 밑선을 맞춘다. */
+.pod__stage { height: 124px; display: flex; align-items: center; justify-content: center; }
+.pod__name { margin: 0; font-size: 14px; font-weight: 700; text-align: center; }
+.pod__read { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+
+/* 토글 스위치 */
+.toggle {
+  width: 74px; height: 44px; padding: 5px;
+  border: 0; border-radius: 12px;
+  background: #cfc7e6;
+  box-shadow: inset 0 3px 0 rgba(0,0,0,.14);
+  cursor: pointer;
+  display: flex;
+}
+.toggle__lever {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--fd);
+  box-shadow: 0 3px 0 var(--fd-deep);
+  transition: transform .11s cubic-bezier(.2,.9,.3,1.4);
+}
+.toggle.is-on { background: #3f3660; }
+.toggle.is-on .toggle__lever { transform: translateX(30px); }
+
+/* 볼펜 노크 */
+.pen {
+  width: 74px; height: 100%; border: 0; background: none; padding: 0;
+  cursor: pointer; display: flex; align-items: flex-end; justify-content: center;
+}
+.pen__body {
+  position: relative; width: 22px; height: 92px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--fd), #f0b825);
+  box-shadow: 0 4px 0 var(--fd-deep);
+  display: block;
+}
+.pen__knock {
+  position: absolute; left: 50%; top: -12px; transform: translateX(-50%);
+  width: 12px; height: 14px; border-radius: 4px; background: #3f3660;
+  transition: transform .09s;
+}
+.pen__tip {
+  position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%) scaleY(0);
+  transform-origin: top;
+  width: 0; height: 0;
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 12px solid #3f3660;
+  transition: transform .11s;
+}
+.pen.is-out .pen__knock { transform: translateX(-50%) translateY(6px); }
+.pen.is-out .pen__tip { transform: translateX(-50%) scaleY(1); }
+
+/* 라이터 */
+.lighter {
+  position: relative;
+  width: 74px; height: 100%; border: 0; background: none; padding: 0;
+  cursor: pointer; display: flex; align-items: flex-end; justify-content: center;
+}
+.lighter__body {
+  position: relative;
+  width: 42px; height: 62px; border-radius: 7px 7px 10px 10px;
+  background: linear-gradient(180deg, #4a4070, #2e2750);
+  box-shadow: 0 4px 0 #1a1436;
+  display: block;
+}
+/* 부싯돌 휠 — 이게 있어야 라이터로 읽힌다 */
+.lighter__wheel {
+  position: absolute; left: 50%; top: -7px; transform: translateX(-50%);
+  width: 22px; height: 14px; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #9a91b8 0 2px, #6d648c 2px 4px);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.3);
+}
+.lighter__flame {
+  position: absolute; left: 50%; bottom: 68px;
+  width: 20px; height: 34px;
+  transform: translateX(-50%) scaleY(0); transform-origin: bottom;
+  border-radius: 50% 50% 42% 42%;
+  background: linear-gradient(180deg, #fff6c9, var(--fd) 42%, var(--sq));
+  transition: transform .12s;
+}
+.lighter.is-lit .lighter__flame {
+  transform: translateX(-50%) scaleY(1);
+  animation: flicker .16s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { transform: translateX(-50%) scaleY(1) scaleX(1); }
+  to   { transform: translateX(-52%) scaleY(1.14) scaleX(.9); }
+}
+
+/* 로터리 다이얼 */
+.dial {
+  position: relative;
+  width: 84px; height: 84px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff3d0, var(--fd) 58%);
+  box-shadow: 0 5px 0 var(--fd-deep);
+  cursor: grab; touch-action: none;
+}
+.dial:active { cursor: grabbing; }
+.dial__notch {
+  position: absolute; left: 50%; top: 9px; transform: translateX(-50%);
+  width: 5px; height: 24px; border-radius: 3px; background: #3f3660;
+}
+
+/* ── 사운드 트레이스 ──────────────────────────────────── */
+.trace {
+  position: fixed; inset: auto 0 0 0;
+  height: var(--trace-h);
+  background: var(--ink);
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 20px;
+  z-index: 30;
+}
+.trace__label { color: rgba(237,233,245,.5); flex: none; }
+.trace__canvas { flex: 1; height: 52px; min-width: 0; display: block; }
+
+.foot { padding: 40px 0 8px; border-top: 1px solid var(--paper-dim); }
+
+/* ── 좁은 화면 ────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .rail {
+    position: sticky; inset: auto; width: auto;
+    flex-direction: row; align-items: center; gap: 14px;
+    top: 0; padding: 10px 16px;
+    border-right: 0; border-bottom: 1px solid var(--paper-dim);
+    overflow-x: auto;
+  }
+  .rail__mark { display: none; }
+  .rail__list { display: flex; gap: 2px; flex: 1; }
+  .rail__list li + li { margin-top: 0; }
+  .rail__list { overflow: visible; margin: 0; padding: 0; }
+  .rail__group { display: none; }
+  .rail__link { margin-left: 0; white-space: nowrap; padding: 6px 7px; font-size: 13px; gap: 6px; }
+  .rail__dot { width: 8px; height: 8px; border-radius: 2px; }
+  /* 좁은 화면에서는 링크 줄이 가로로 넘친다. 음량은 넘어가지 않게 오른쪽에 붙여 둔다. */
+  .rail__audio {
+    position: sticky; right: 0;
+    flex-direction: row; align-items: center; gap: 8px; flex: none;
+    padding-left: 10px;
+    background: var(--paper);
+    box-shadow: -10px 0 10px -4px var(--paper);
+  }
+  .rail__vol { width: 62px; }
+  .rail__vol .u-label { display: none; }
+  .rail .chip { padding: 5px 9px; font-size: 12px; }
+  .page { margin-left: 0; }
+  .deck { padding-top: 40px; }
+  .trace { --trace-h: 66px; }
+  /* 고정된 상단 바 높이만큼 앵커 위치를 내린다 */
+  html { scroll-padding-top: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카오스 타이쿤</title>
+<meta name="description" content="카오스 진자를 손으로 들어 올려 돌리고, 그 움직임으로 돈을 벌어 진자를 키우는 게임.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="bar">
+    <div class="bar__money"><span class="u-label">카오스</span><b id="money">0</b></div>
+    <div class="bar__rate" id="rate">+0/s</div>
+    <div class="bar__chaos" title="쌍둥이 진자가 움직인 거리에 비해 얼마나 빨리 갈라지는지. 높을수록 많이 번다">
+      <span class="u-label">혼돈도</span><b id="chaos">0.00</b><span class="bar__chaosbar"><i id="chaosFill"></i></span>
+    </div>
+    <div class="bar__butterflies" title="나비가 많을수록 전체 수익이 오른다">🦋 <b id="butterflies">0</b></div>
+    <button class="bar__prestige" id="btnPrestige" type="button" disabled>나비효과</button>
+  </header>
+
+  <main class="stage">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="trail"></canvas>
+      <canvas id="fg"></canvas>
+      <div class="hint" id="hint">추를 잡아 들어 올려 보세요</div>
+      <div class="floats" id="floats" aria-hidden="true"></div>
+    </div>
+    <div class="sell">
+      <button class="sell__btn" id="btnSell" type="button" disabled>그림 판매</button>
+      <div class="sell__bar" aria-label="커버리지"><i id="coverageFill"></i></div>
+      <span class="sell__pct" id="coveragePct">0%</span>
+      <span class="sell__value" id="sellValue"></span>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <div class="dials" id="dials" hidden></div>
+    <nav class="tabs" id="tabs" aria-label="업그레이드 탭"></nav>
+    <div class="qty" id="qty" aria-label="구매 수량">
+      <button type="button" data-qty="1" class="is-on">×1</button>
+      <button type="button" data-qty="10">×10</button>
+      <button type="button" data-qty="max">최대</button>
+    </div>
+    <div class="items" id="items"></div>
+    <section class="stats" id="stats" aria-label="통계"></section>
+    <button class="reset" id="btnReset" type="button">처음부터</button>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

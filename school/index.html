@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>학교에서 살아남기</title>
+<meta name="description" content="교과서를 쓰러뜨리고 떨어진 연필을 모아 레벨을 올리며, 쫓아오는 교과서들로부터 살아남는 게임.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- ── 전투 HUD ── -->
+  <div id="hud" hidden>
+    <div class="xp" aria-label="다음 레벨까지"><i id="hudXp"></i></div>
+    <div class="hud__top">
+      <span class="lvl">Lv.<b id="hudLv">1</b></span>
+      <div class="period">
+        <b id="hudWave">1</b><span>교시</span>
+      </div>
+      <div class="bell" aria-label="남은 시간">
+        <i id="hudBell"></i>
+        <span id="hudBellTxt">30</span>
+      </div>
+      <div class="tally"><span class="tally__ico">✏️</span><b id="hudPencil">0</b></div>
+    </div>
+
+    <div class="hud__left">
+      <div class="hp"><i id="hudHp"></i><span id="hudHpTxt">100 / 100</span></div>
+      <div class="kit" id="hudKit"></div>
+    </div>
+
+    <div class="hud__crew" id="hudCrew"></div>
+    <div class="hud__place" id="hudPlace">교실</div>
+
+    <div class="banner" id="banner" hidden>
+      <b class="banner__t" id="bannerT">2교시</b>
+      <span class="banner__s" id="bannerS"></span>
+      <span class="banner__h" id="bannerH" hidden></span>
+    </div>
+
+    <div class="hud__menu">
+      <button class="chipbtn" id="btnPause" type="button" aria-label="잠깐 멈춤">⏸</button>
+      <button class="chipbtn chipbtn--restart" id="btnRestart" type="button">↺ 새로 시작</button>
+    </div>
+  </div>
+
+  <!-- ── 쉬는 시간: 카드 선택 ── -->
+  <div id="cards" class="screen" hidden>
+    <div class="screen__inner">
+      <p class="eyebrow" id="cardEyebrow">Lv.2</p>
+      <h2 class="screen__title" id="cardTitle">레벨 업!</h2>
+      <p class="screen__sub" id="cardSub">하나만 고를 수 있어.</p>
+      <div class="cardrow" id="cardRow"></div>
+    </div>
+  </div>
+
+  <!-- ── 결과 ── -->
+  <div id="result" class="screen" hidden>
+    <div class="screen__inner">
+      <p class="eyebrow">책더미 아래</p>
+      <h2 class="screen__title" id="resTitle">깔려 버렸다</h2>
+      <div class="res">
+        <div class="res__cell"><b id="resWave">1</b><span>교시까지 버팀</span></div>
+        <div class="res__cell"><b id="resKill">0</b><span>교과서 덮음</span></div>
+        <div class="res__cell"><b id="resPencil">0</b><span>연필 획득</span></div>
+      </div>
+      <p class="res__best" id="resBest"></p>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="resLobby" type="button">반으로 돌아가기</button>
+        <button class="btn" id="resAgain" type="button">한 번 더 등교</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 일시정지 ── -->
+  <div id="pause" class="screen" hidden>
+    <div class="screen__inner screen__inner--sm">
+      <p class="eyebrow">쉿</p>
+      <h2 class="screen__title">잠깐 멈춤</h2>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="pauseQuit" type="button">포기하고 나가기</button>
+        <button class="btn btn--ghost" id="pauseRestart" type="button">새로 시작하기</button>
+        <button class="btn" id="pauseResume" type="button">계속하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 로비: 반 배정 ── -->
+  <div id="lobby" class="lobby" hidden>
+    <header class="lobby__head">
+      <div>
+        <p class="eyebrow">우리 반 게시판</p>
+        <h1 class="lobby__title">반 배정</h1>
+      </div>
+      <div class="head__right">
+        <button class="savebtn" id="btnSave" type="button">💾 저장</button>
+        <div class="wallet"><span class="wallet__ico">✏️</span><b id="lbPencil">0</b><span class="wallet__u">자루</span></div>
+      </div>
+    </header>
+
+    <img class="lobby__shop" src="img/mungu-front.svg" alt="동네 문방구 행복문구 가게 앞 — 진열창, 뽑기 기계, 문 앞에서 자는 고양이" width="1200" height="320">
+
+    <div class="lobby__grid">
+      <section class="team" aria-labelledby="teamH">
+        <h2 class="h" id="teamH">우리 반 <em>3자리</em></h2>
+        <div class="team__slots" id="teamSlots"></div>
+
+        <h2 class="h team__h2">오늘의 주무기 <em>하나만</em></h2>
+        <div class="team__slots" id="kitSlots"></div>
+        <p class="team__note">주무기는 학용품과 아예 다른 갈래다. 연필을 모아 레벨이 오를 때마다 <b>주무기 강화 카드가 반드시 한 장</b> 뜨고, 이 주무기의 <b>전용 강화</b>도 그때만 나온다. 학용품은 판 안에서만 줍는다.</p>
+
+        <p class="team__buffs" id="teamBuffs">아직 받는 게 없어.</p>
+        <button class="btn btn--go" id="btnStart" type="button">
+          등교하기
+          <span class="btn__sub" id="btnStartSub">최고 기록 1교시</span>
+        </button>
+      </section>
+
+      <section class="roster">
+        <div class="roster__head">
+          <div class="tabs" role="tablist">
+            <button class="tab tab--on" id="tabFriend" type="button" role="tab" aria-selected="true">
+              친구 <em id="rosterCount">1 / 8</em>
+            </button>
+            <button class="tab" id="tabKit" type="button" role="tab" aria-selected="false">
+              주무기 <em id="kitCount">1 / 3</em>
+            </button>
+          </div>
+          <button class="btn btn--draw" id="btnDraw" type="button">
+            <span id="drawLabel">친구 뽑기</span> <span class="btn__cost" id="drawCost">✏️ 30</span>
+          </button>
+        </div>
+        <div class="roster__list" id="rosterList"></div>
+      </section>
+    </div>
+
+    <p class="lobby__foot">이동 <kbd>WASD</kbd> / <kbd>방향키</kbd> · 마우스를 따라가게 하려면 화면을 누른 채 움직이면 돼. 공격은 알아서 나가.</p>
+  </div>
+
+  <!-- ── 뽑기 결과 ── -->
+  <div id="draw" class="screen screen--draw" hidden>
+    <div class="screen__inner screen__inner--sm">
+      <img class="drawmachine" src="img/gacha.svg" alt="" width="220" height="280">
+      <div class="drawcard" id="drawCard"></div>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="drawAgain" type="button">한 번 더 <span class="btn__cost" id="drawAgainCost">✏️ 30</span></button>
+        <button class="btn" id="drawClose" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

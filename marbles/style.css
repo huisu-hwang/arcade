@@ -1,0 +1,36 @@
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #cfe8ff; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+.fatal { position: fixed; inset: 0; display: grid; place-items: center; font: 600 20px/1.4 system-ui, sans-serif; color: #33475b; }
+
+#hud { font-family: system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #23384c; }
+.hud-top {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  padding: 7px 16px; border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(6px);
+  font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+}
+.hud-paused {
+  position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+  padding: 3px 10px; border-radius: 6px; background: rgba(35, 56, 76, 0.72); color: #fff;
+  font-size: 12px; letter-spacing: 0.08em;
+}
+.hud-order {
+  position: absolute; top: 14px; right: 14px; display: flex; gap: 6px;
+  padding: 8px 10px 8px 8px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(6px);
+}
+.hud-ranks { display: flex; flex-direction: column; }
+.hud-rank { height: 26px; line-height: 26px; width: 18px; text-align: right; font-size: 12px; color: #6b7f92; font-variant-numeric: tabular-nums; }
+.hud-rows { position: relative; width: 210px; }
+.hud-row {
+  position: absolute; left: 0; right: 0; top: 0; height: 26px;
+  display: flex; align-items: center; gap: 7px; font-size: 14px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.hud-row.out { opacity: 0.45; }
+.hud-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; box-sizing: border-box; }
+.hud-name { flex: 1; font-weight: 600; white-space: nowrap; }
+.hud-label { font-size: 12px; color: #4d6175; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-pts { font-size: 12px; font-weight: 700; color: #c2410c; font-variant-numeric: tabular-nums; white-space: pre; }
+.hud-pts:empty { display: none; }
